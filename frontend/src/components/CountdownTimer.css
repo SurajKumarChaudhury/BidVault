@@ -1,0 +1,92 @@
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.timer-icon {
+  font-size: 1rem;
+}
+
+.timer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.timer-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.timer-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.sync-indicator {
+  font-size: 0.7rem;
+  color: #fbbf24;
+  animation: pulse 1s infinite;
+}
+
+/* Urgent state - less than 1 minute */
+.countdown-timer.urgent {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.countdown-timer.urgent .timer-value {
+  color: #f87171;
+}
+
+/* Ending state - less than 10 seconds */
+.countdown-timer.ending {
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  animation: pulseBackground 0.5s infinite alternate;
+}
+
+.countdown-timer.ending .timer-value {
+  color: #ef4444;
+  animation: shake 0.3s infinite;
+}
+
+/* Ended state */
+.countdown-timer.ended {
+  background: rgba(100, 100, 100, 0.2);
+  border: 1px solid rgba(100, 100, 100, 0.3);
+}
+
+.timer-ended {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pulseBackground {
+  from { background: rgba(239, 68, 68, 0.15); }
+  to { background: rgba(239, 68, 68, 0.3); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
